@@ -1,0 +1,10 @@
+{
+  "name": "talaria-med",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node -e \"const h=require('node:http'),f=require('node:fs'),p=require('node:path'),m={'.html':'text/html;charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.css':'text/css','.js':'text/javascript'};h.createServer((q,r)=>{let u='/';try{u=decodeURIComponent((q.url||'/').split('?')[0]);}catch{r.writeHead(400);return r.end();}const rel=u==='/'?'index.html':u.replace(/^\\/+/,'');const fp=p.resolve(process.cwd(),rel);if(!fp.startsWith(process.cwd()+p.sep)||rel==='package.json'||rel==='bun.lock'||rel.startsWith('.')){r.writeHead(404);return r.end();}f.readFile(fp,(e,d)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{'Content-Type':m[p.extname(fp)]||'application/octet-stream'});r.end(d);});}).listen(Number(process.env.PORT)||3000,'0.0.0.0',()=>console.log('Static preview on :3000'))\"",
+    "build": "node -e \"process.exit(0)\"",
+    "lint": "node -e \"process.exit(0)\""
+  }
+}

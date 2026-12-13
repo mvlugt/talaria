@@ -92,11 +92,15 @@
   .team-card h3{font-size:27px;line-height:1.2;margin-bottom:12px}
   .team-card .role{color:var(--ink);font-weight:500;margin-bottom:16px}
   .team-experience{margin-top:40px;padding-top:24px;border-top:1px solid var(--rule)}
-  .team-experience p{font-size:14px;margin-bottom:18px}
-  .company-logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;align-items:center}
-  .company-logos li{height:64px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink);font-weight:600;font-size:20px}
-  .company-logos img{display:block;width:120px;max-width:100%;height:30px;object-fit:contain;filter:grayscale(1);opacity:.8}
-  .company-logos .doordash img{width:34px;height:24px}
+  .team-experience p{font-size:14px;margin-bottom:20px}
+  .company-logos{list-style:none;margin:0;padding:0;display:flex;align-items:center;justify-content:space-between;gap:24px 32px}
+  .company-logos li{min-height:48px;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);opacity:.78;font-weight:600;font-size:23px;letter-spacing:-.025em;line-height:1}
+  .company-logos img{display:block;width:auto;max-width:100%;height:26px;object-fit:contain}
+  .company-logos .doordash img{height:17px}
+  .company-logos .google img{height:26px;transform:translateY(3px)}
+  .company-logos .linkedin img{height:26px}
+  .company-logos .meta img{height:22px}
+  .company-logos .paypal img{height:26px;transform:translateY(3px)}
 
   /* contact */
   .contact{background:var(--ink);color:#DCE6EA}
@@ -121,6 +125,9 @@
     .wings{max-width:240px;justify-self:start;order:-1}
     .steps{grid-template-columns:1fr 1fr}
   }
+  @media (max-width:760px){
+    .company-logos{flex-wrap:wrap;justify-content:center;gap:16px 40px}
+  }
   @media (max-width:600px){
     body{font-size:16px}
     .wrap{padding:0 16px}
@@ -130,7 +137,14 @@
     .care li{grid-template-columns:1fr;gap:4px}
     .steps{grid-template-columns:1fr;gap:28px}
     .team-grid{grid-template-columns:1fr;gap:32px}
-    .company-logos{grid-template-columns:repeat(2,1fr);gap:16px}
+    .company-logos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+    .company-logos li{min-height:44px;font-size:19px;gap:7px}
+    .company-logos li:last-child:nth-child(odd){grid-column:1 / -1}
+    .company-logos .doordash img{height:14px}
+    .company-logos .google img{height:22px;transform:translateY(2px)}
+    .company-logos .linkedin img{height:22px}
+    .company-logos .meta img{height:19px}
+    .company-logos .paypal img{height:22px;transform:translateY(2px)}
     .head-call span{display:none}
   }
 </style>
@@ -235,10 +249,11 @@
       <div class="team-experience">
         <p>Our product and technology team brings experience from</p>
         <ul class="company-logos" aria-label="Previous company experience">
-          <li><img src="assets/logos/linkedin.png" alt="LinkedIn" width="120" height="30"></li>
-          <li><img src="assets/logos/meta.svg" alt="Meta" width="120" height="30"></li>
-          <li class="doordash"><img src="assets/logos/doordash.svg" alt="" width="34" height="24"><span>DoorDash</span></li>
-          <li><img src="assets/logos/paypal.png" alt="PayPal" width="120" height="30"></li>
+          <li class="doordash"><img src="assets/logos/doordash.svg" alt="" width="30" height="17"><span>DoorDash</span></li>
+          <li class="google"><img src="assets/logos/google.svg" alt="Google" width="80" height="26"></li>
+          <li class="linkedin"><img src="assets/logos/linkedin.png" alt="LinkedIn" width="107" height="26"></li>
+          <li class="meta"><img src="assets/logos/meta.svg" alt="Meta" width="100" height="22"></li>
+          <li class="paypal"><img src="assets/logos/paypal.png" alt="PayPal" width="77" height="26"></li>
         </ul>
       </div>
     </div>
